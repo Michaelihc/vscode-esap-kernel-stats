@@ -1,0 +1,106 @@
+{
+  "name": "esap-kernel-stats",
+  "displayName": "ESAP Kernel Stats",
+  "description": "Colab-style CPU, RAM, GPU, and VRAM status for local and tunneled Jupyter kernel hosts.",
+  "version": "0.1.0",
+  "publisher": "michaelihc",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Michaelihc/vscode-esap-kernel-stats.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "jupyter",
+    "gpu",
+    "nvidia",
+    "resource monitor",
+    "status bar",
+    "ssh",
+    "wsl"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:esapKernelStats.selectTarget",
+    "onCommand:esapKernelStats.refresh"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "esapKernelStats.selectTarget",
+        "title": "ESAP Kernel Stats: Select Target"
+      },
+      {
+        "command": "esapKernelStats.refresh",
+        "title": "ESAP Kernel Stats: Refresh"
+      }
+    ],
+    "configuration": {
+      "title": "ESAP Kernel Stats",
+      "properties": {
+        "esapKernelStats.monitorScript": {
+          "type": "string",
+          "default": "scripts/stream_kernel_stats.ps1",
+          "description": "Workspace-relative path to the PowerShell metrics adapter."
+        },
+        "esapKernelStats.powerShellExecutable": {
+          "type": "string",
+          "default": "powershell.exe",
+          "description": "PowerShell executable used to run the metrics adapter and detect kernel launchers."
+        },
+        "esapKernelStats.localDetectionPattern": {
+          "type": "string",
+          "default": "wsl_ipykernel\\.ps1",
+          "description": "Regular expression matched against Windows process command lines for the local kernel."
+        },
+        "esapKernelStats.remoteDetectionPattern": {
+          "type": "string",
+          "default": "remote_5090_ipykernel\\.ps1",
+          "description": "Regular expression matched against Windows process command lines for the remote kernel."
+        },
+        "esapKernelStats.localLabel": {
+          "type": "string",
+          "default": "WSL",
+          "description": "Short status-bar label for the local target."
+        },
+        "esapKernelStats.remoteLabel": {
+          "type": "string",
+          "default": "5090",
+          "description": "Short status-bar label for the remote target."
+        },
+        "esapKernelStats.detectionIntervalMs": {
+          "type": "number",
+          "default": 4000,
+          "minimum": 1000,
+          "maximum": 60000,
+          "description": "How often Auto mode checks which kernel launcher is running."
+        },
+        "esapKernelStats.warningThresholdPercent": {
+          "type": "number",
+          "default": 75,
+          "minimum": 1,
+          "maximum": 100,
+          "description": "RAM or VRAM percentage that gives the item a warning background."
+        },
+        "esapKernelStats.criticalThresholdPercent": {
+          "type": "number",
+          "default": 90,
+          "minimum": 1,
+          "maximum": 100,
+          "description": "RAM or VRAM percentage that gives the item an error background."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node test/metrics.test.js",
+    "package": "npx @vscode/vsce package --no-dependencies"
+  }
+}
